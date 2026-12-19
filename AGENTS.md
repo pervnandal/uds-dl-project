@@ -7,10 +7,11 @@ commit, or ask the user to paste credentials into chat.
 
 ## Documentation map
 
-Canonical guides live in `docs/`: `docs/README.md` (index), `docs/PROJECT.md`
-(architecture & design decisions), `docs/LOCAL_SETUP.md` (local `uv`/Streamlit/Docker),
-`docs/AWS.md` (from-scratch AWS/SageMaker setup & cleanup), `docs/GOOGLE_COLAB.md`
-(Colab notebook + hosted Colab MCP setup), and `docs/TROUBLESHOOTING.md`.
+Canonical guides live in `docs/`, numbered in reading order: `docs/README.md` (index),
+`docs/01-PROJECT.md` (architecture & design decisions), `docs/02-LOCAL_SETUP.md`
+(local `uv`/Streamlit/Docker), `docs/03-GOOGLE_COLAB.md` (Colab notebook + hosted
+Colab MCP setup), `docs/04-AWS.md` (from-scratch AWS/SageMaker setup & cleanup),
+and `docs/08-TROUBLESHOOTING.md`.
 
 ## Verified Google Colab L4 run (2026-12-12)
 
@@ -236,10 +237,11 @@ keep dated observations distinct from verified current state.
 - `dvc.yaml`: ingest → prepare → train → evaluation and quality. No remote is configured.
   Stages have persistent outputs, but reruns may still modify them. The prior training
   predates this DVC configuration; do not represent it as a DVC-recorded experiment.
-- `docker/`: training and inference Dockerfiles; see `docs/local-development.md` and
-  `docs/sagemaker.md`. `.env`, datasets and artifacts are excluded from build context.
-- Further details: `docs/architecture.md`, `docs/evaluation.md`,
-  `docs/experiments.md`, `docs/observability.md`, and `docs/sagemaker.md`.
+- `docker/`: training and inference Dockerfiles; see `docs/02-LOCAL_SETUP.md` and
+  `docs/04-AWS.md`. `.env`, datasets and artifacts are excluded from build context.
+- Further details: `docs/01-PROJECT.md` (architecture & design decisions),
+  `docs/05-evaluation.md`, `docs/06-experiments.md`, and `docs/07-observability.md`.
+  `docs/README.md` is the documentation index.
 
 ## Environment and credentials
 
@@ -302,8 +304,8 @@ uv run dvc exp run
 ```
 
 For SageMaker's required image, role, S3 data/output/checkpoint arguments and dry-run
-example, see `docs/sagemaker.md`; `--submit` creates a billable external job.
-For Docker build/run commands, see `docs/local-development.md`.
+example, see `docs/04-AWS.md`; `--submit` creates a billable external job.
+For Docker build/run commands, see `docs/02-LOCAL_SETUP.md`.
 
 ## Local results and verification (2026-12-09)
 
@@ -345,7 +347,7 @@ guarantee about the current checkout or future runs:
   download and retrain; the earlier dry run did not create a recorded pipeline run.
 - Improve factuality and repetition evaluation with a larger, reviewed and
   representative set. The current three cases and simple flags are a smoke test.
-- `docs/observability.md` documents known telemetry privacy boundaries. The app's
+- `docs/07-observability.md` documents known telemetry privacy boundaries. The app's
   `.env` lookup depends on the working directory; verify this when using other
   launchers, containers or cloud jobs.
 - Actual source and reports take precedence if this handoff becomes stale. Avoid

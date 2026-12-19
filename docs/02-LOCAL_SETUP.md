@@ -49,7 +49,7 @@ test -f .env || cp .env.example .env
 | `SUMMARIZER_API_URL` | URL the Streamlit UI calls (default: `http://127.0.0.1:8000`). |
 | `WANDB_API_KEY` / `WANDB_PROJECT` | Enables online Weights & Biases tracking. |
 | `WANDB_MODE` | Set to `offline` to record W&B locally without a key, or `disabled` to turn W&B off. |
-| `LOGFIRE_TOKEN` | Optional Logfire observability write token (see [observability.md](observability.md)). |
+| `LOGFIRE_TOKEN` | Optional Logfire observability write token (see [07-observability.md](07-observability.md)). |
 
 > **Security:** Never commit `.env` or paste token values into source files, notebooks, or chat. Verify the lockfile anytime with `uv lock --check`.
 
@@ -207,4 +207,4 @@ docker run --rm --gpus all \
   uds-summarizer-train
 ```
 
-For cloud deployment, see [AWS.md](AWS.md) and [GOOGLE_COLAB.md](GOOGLE_COLAB.md). If you hit errors, check [TROUBLESHOOTING.md](TROUBLESHOOTING.md).
+For cloud deployment, see [04-AWS.md](04-AWS.md) and [03-GOOGLE_COLAB.md](03-GOOGLE_COLAB.md). If you hit errors, check [08-TROUBLESHOOTING.md](08-TROUBLESHOOTING.md).

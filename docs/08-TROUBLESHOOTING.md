@@ -31,7 +31,7 @@ flowchart TD
 ### Apple Silicon / CPU is very slow
 
 - **Cause:** CPU training is 10–30× slower than GPU training; MPS is faster but still slower than an A10G/L4.
-- **Fix:** Run a small smoke subset first (`train: 100` in `configs/data.yaml`), or use [Google Colab](GOOGLE_COLAB.md) / [AWS SageMaker](AWS.md) for full runs.
+- **Fix:** Run a small smoke subset first (`train: 100` in `configs/data.yaml`), or use [Google Colab](03-GOOGLE_COLAB.md) / [AWS SageMaker](04-AWS.md) for full runs.
 
 ## Local Environment & Secrets
 

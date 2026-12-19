@@ -278,4 +278,4 @@ aws secretsmanager delete-secret --region us-east-1 --secret-id uds-summarizer/t
 aws cloudformation delete-stack --stack-name uds-summarizer-training
 ```
 
-For common errors (NaN loss, `NoRegionError`, ARN validation, etc.), see [TROUBLESHOOTING.md](TROUBLESHOOTING.md).
+For common errors (NaN loss, `NoRegionError`, ARN validation, etc.), see [08-TROUBLESHOOTING.md](08-TROUBLESHOOTING.md).

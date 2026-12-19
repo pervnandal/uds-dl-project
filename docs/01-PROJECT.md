@@ -6,9 +6,9 @@
 
 The project is designed to run in three environments using the same core training and evaluation logic:
 
-1. **Local machine** (Apple Silicon MPS, NVIDIA CUDA, or CPU) — see [LOCAL_SETUP.md](LOCAL_SETUP.md).
-2. **AWS SageMaker AI** via GitHub Actions + OIDC with capped, single-instance GPU training — see [AWS.md](AWS.md).
-3. **Google Colab** as a standalone, student-friendly 24-cell notebook with optional agent execution via the Colab MCP server — see [GOOGLE_COLAB.md](GOOGLE_COLAB.md).
+1. **Local machine** (Apple Silicon MPS, NVIDIA CUDA, or CPU) — see [02-LOCAL_SETUP.md](02-LOCAL_SETUP.md).
+2. **AWS SageMaker AI** via GitHub Actions + OIDC with capped, single-instance GPU training — see [04-AWS.md](04-AWS.md).
+3. **Google Colab** as a standalone, student-friendly 24-cell notebook with optional agent execution via the Colab MCP server — see [03-GOOGLE_COLAB.md](03-GOOGLE_COLAB.md).
 
 ## End-to-End Architecture
 

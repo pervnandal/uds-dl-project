@@ -11,8 +11,8 @@
 [![Transformers](https://img.shields.io/badge/🤗-Transformers-FFD21E)](https://huggingface.co/docs/transformers)
 [![FastAPI](https://img.shields.io/badge/FastAPI-0.115+-009688?logo=fastapi&logoColor=white)](https://fastapi.tiangolo.com/)
 [![Streamlit](https://img.shields.io/badge/Streamlit-UI-FF4B4B?logo=streamlit&logoColor=white)](https://streamlit.io/)
-[![AWS SageMaker](https://img.shields.io/badge/AWS-SageMaker%20AI-FF9900?logo=amazonaws&logoColor=white)](docs/AWS.md)
-[![Google Colab](https://img.shields.io/badge/Google-Colab%20Ready-F9AB00?logo=googlecolab&logoColor=white)](docs/GOOGLE_COLAB.md)
+[![AWS SageMaker](https://img.shields.io/badge/AWS-SageMaker%20AI-FF9900?logo=amazonaws&logoColor=white)](docs/04-AWS.md)
+[![Google Colab](https://img.shields.io/badge/Google-Colab%20Ready-F9AB00?logo=googlecolab&logoColor=white)](docs/03-GOOGLE_COLAB.md)
 
 [🚀 Quick Start](#-quick-start) · [✨ Features](#-key-features) · [🏗️ Architecture](#️-architecture) · [📊 Results](#-verified-results) · [📚 Documentation](#-documentation)
 
@@ -133,13 +133,13 @@ gh workflow run "Run bounded SageMaker training" --ref deployment/aws \
 gh workflow run "Evaluate SageMaker model" --ref deployment/aws -f job_name="uds-<run_id>-1"
 ```
 
-📖 **Full guide:** [docs/AWS.md](docs/AWS.md)
+📖 **Full guide:** [docs/04-AWS.md](docs/04-AWS.md)
 
 ### Google Colab (Standalone 24-Cell Notebook)
 
 Upload [`notebooks/colab_summarizer_training.ipynb`](notebooks/colab_summarizer_training.ipynb) to Colab, add `HF_TOKEN` (and optionally `WANDB_API_KEY`) in Colab Secrets, set your `hf_model_repo` in Cell 4, and run all cells. It auto-configures FP16 on T4 or BF16 + TF32 on L4/A100, pushes weights to the Hub, and reloads them for prediction.
 
-📓 **Notebook guide & MCP setup:** [docs/GOOGLE_COLAB.md](docs/GOOGLE_COLAB.md)
+📓 **Notebook guide & MCP setup:** [docs/03-GOOGLE_COLAB.md](docs/03-GOOGLE_COLAB.md)
 
 ---
 
@@ -162,14 +162,14 @@ Upload [`notebooks/colab_summarizer_training.ipynb`](notebooks/colab_summarizer_
 | Guide | Description |
 |---|---|
 | 📖 [Documentation Index](docs/README.md) | Start here to navigate all guides |
-| 🏗️ [Project Overview & Architecture](docs/PROJECT.md) | Design decisions, source map, results, and roadmap |
-| 💻 [Local Setup & Testing](docs/LOCAL_SETUP.md) | Complete `uv`, Streamlit, pytest, and Docker commands |
-| ☁️ [AWS Deployment Guide](docs/AWS.md) | From-scratch IAM, CLI, OIDC, Secrets Manager, and SageMaker setup |
-| 📓 [Google Colab & Colab MCP](docs/GOOGLE_COLAB.md) | Notebook walkthrough and headless agent execution |
-| 📊 [Evaluation & Quality](docs/evaluation.md) | ROUGE metrics and the curated quality review suite |
-| 🧪 [Experiments & DVC](docs/experiments.md) | W&B tracking and DVC pipeline usage |
-| 🔭 [Observability](docs/observability.md) | Optional Logfire tracing and privacy boundaries |
-| 🛠️ [Troubleshooting](docs/TROUBLESHOOTING.md) | Solutions for common GPU, secrets, and cloud issues |
+| 🏗️ [01 · Project Overview & Architecture](docs/01-PROJECT.md) | Design decisions, source map, results, and roadmap |
+| 💻 [02 · Local Setup & Testing](docs/02-LOCAL_SETUP.md) | Complete `uv`, Streamlit, pytest, and Docker commands |
+| 📓 [03 · Google Colab & Colab MCP](docs/03-GOOGLE_COLAB.md) | Notebook walkthrough and headless agent execution |
+| ☁️ [04 · AWS Deployment Guide](docs/04-AWS.md) | From-scratch IAM, CLI, OIDC, Secrets Manager, and SageMaker setup |
+| 📊 [05 · Evaluation & Quality](docs/05-evaluation.md) | ROUGE metrics, NLI factuality, and the curated quality review suite |
+| 🧪 [06 · Experiments & DVC](docs/06-experiments.md) | W&B tracking and DVC pipeline usage |
+| 🔭 [07 · Observability](docs/07-observability.md) | Optional Logfire tracing and privacy boundaries |
+| 🛠️ [08 · Troubleshooting](docs/08-TROUBLESHOOTING.md) | Solutions for common GPU, secrets, and cloud issues |
 
 ---
 
