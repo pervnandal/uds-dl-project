@@ -39,26 +39,26 @@ flowchart TD
 
 ## Repository Map
 
-| Path | Responsibility |
-|---|---|
-| `configs/data.yaml` | Dataset name/config/revision, seed (`42`), and subset limits (2,000 / 100 / 100). |
-| `configs/train.yaml` | Base model revision, learning rate, epochs, batch size, accumulation, and token limits (512 in / 128 out). |
-| `configs/sagemaker.yaml` | Instance type (`ml.g5.xlarge`), runtime cap, volume size, and Spot settings. |
-| `configs/quality_cases.jsonl` | Four curated human-review cases, including a 532-token multi-chunk `transit` case. |
-| `src/summarizer/data/` | `ingest.py` (download), `validate.py` (non-empty checks), `prepare.py` (seeded shuffle + subset + save). |
-| `src/summarizer/training/train.py` | `Seq2SeqTrainer` fine-tuning, `select_window` random-window tokenization, BF16/FP16 selection, NaN guard. |
-| `src/summarizer/training/metrics.py` | Held-out ROUGE evaluation, per-article flags, aggregate quality counts, timing and CUDA memory. |
-| `src/summarizer/training/quality.py` | `quality_flags` heuristics and curated review report generation. |
-| `src/summarizer/training/tracking.py` | Opt-in Weights & Biases integration (online, offline, or disabled). |
-| `src/summarizer/training/secret_bootstrap.py` | Fetches approved tokens from AWS Secrets Manager before SDK imports. |
-| `src/summarizer/inference/predictor.py` | `Summarizer`: token-chunk splitting and beam-search generation with anti-repetition settings. |
-| `src/summarizer/inference/api.py` | FastAPI app (`GET /health`, `POST /summarize`), device selection (CUDA → MPS → CPU), request limits. |
-| `src/summarizer/inference/sagemaker_api.py` | SageMaker inference contract (`/ping`, `/invocations`, port 8080, `serve` command). |
-| `src/summarizer/cloud/submit_job.py` | Dry-run-first SageMaker job launcher (`summarizer-sagemaker`). |
-| `src/summarizer/ui_client.py` & `streamlit_app.py` | Local Streamlit front end for the FastAPI service. |
-| `infra/aws-training.yaml` | CloudFormation template for GitHub OIDC, scoped IAM roles, and immutable ECR repository. |
-| `.github/workflows/` | CI, training image publish, S3 data prep, bounded GPU training, and evaluation workflows. |
-| `notebooks/colab_summarizer_training.ipynb` | Self-contained 24-cell Google Colab notebook (quality check → train → evaluate → Hub push → reload). |
+| Path                                                   | Responsibility                                                                                                 |
+| ------------------------------------------------------ | -------------------------------------------------------------------------------------------------------------- |
+| `configs/data.yaml`                                  | Dataset name/config/revision, seed (`42`), and subset limits (2,000 / 100 / 100).                            |
+| `configs/train.yaml`                                 | Base model revision, learning rate, epochs, batch size, accumulation, and token limits (512 in / 128 out).     |
+| `configs/sagemaker.yaml`                             | Instance type (`ml.g5.xlarge`), runtime cap, volume size, and Spot settings.                                 |
+| `configs/quality_cases.jsonl`                        | Four curated human-review cases, including a 532-token multi-chunk `transit` case.                           |
+| `src/summarizer/data/`                               | `ingest.py` (download), `validate.py` (non-empty checks), `prepare.py` (seeded shuffle + subset + save). |
+| `src/summarizer/training/train.py`                   | `Seq2SeqTrainer` fine-tuning, `select_window` random-window tokenization, BF16/FP16 selection, NaN guard.  |
+| `src/summarizer/training/metrics.py`                 | Held-out ROUGE evaluation, per-article flags, aggregate quality counts, timing and CUDA memory.                |
+| `src/summarizer/training/quality.py`                 | `quality_flags` heuristics and curated review report generation.                                             |
+| `src/summarizer/training/tracking.py`                | Opt-in Weights & Biases integration (online, offline, or disabled).                                            |
+| `src/summarizer/training/secret_bootstrap.py`        | Fetches approved tokens from AWS Secrets Manager before SDK imports.                                           |
+| `src/summarizer/inference/predictor.py`              | `Summarizer`: token-chunk splitting and beam-search generation with anti-repetition settings.                |
+| `src/summarizer/inference/api.py`                    | FastAPI app (`GET /health`, `POST /summarize`), device selection (CUDA → MPS → CPU), request limits.     |
+| `src/summarizer/inference/sagemaker_api.py`          | SageMaker inference contract (`/ping`, `/invocations`, port 8080, `serve` command).                      |
+| `src/summarizer/cloud/submit_job.py`                 | Dry-run-first SageMaker job launcher (`summarizer-sagemaker`).                                               |
+| `src/summarizer/ui_client.py` & `streamlit_app.py` | Local Streamlit front end for the FastAPI service.                                                             |
+| `infra/aws-training.yaml`                            | CloudFormation template for GitHub OIDC, scoped IAM roles, and immutable ECR repository.                       |
+| `.github/workflows/`                                 | CI, training image publish, S3 data prep, bounded GPU training, and evaluation workflows.                      |
+| `notebooks/colab_summarizer_training.ipynb`          | Self-contained 24-cell Google Colab notebook (quality check → train → evaluate → Hub push → reload).       |
 
 ## Key Design Decisions
 
@@ -87,11 +87,11 @@ Long inputs are split into non-overlapping 509-token chunks (512 minus the `summ
 
 ## Verified Results Summary
 
-| Run | Hardware | Samples | Train / Val Loss | ROUGE-1 | ROUGE-Lsum | Repetition / Duplicate Articles |
-|---|---|---:|---|---:|---:|---|
-| AWS 1k smoke (`uds-48511912651-1`) | A10G (`ml.g5.xlarge`), BF16 | 1,000 | 1.996 / 1.641 | 0.3378 | 0.2859 | 66 / 20 (before decoding fix) |
-| AWS 2k benchmark (`uds-48723138629-1`) | A10G, BF16, batch 4 | 2,000 | 2.307 / 1.966 | 0.3691 | 0.3073 | 36 / 0 |
-| Colab L4 notebook (`paulvision/flan-t5-cnn-dailymail`) | L4, BF16 + TF32 | 2,000 | 2.310 / 1.967 | 0.3698 | 0.3095 | 34 / 0 |
+| Run                                                      | Hardware                      | Samples | Train / Val Loss | ROUGE-1 | ROUGE-Lsum | Repetition / Duplicate Articles |
+| -------------------------------------------------------- | ----------------------------- | ------: | ---------------- | ------: | ---------: | ------------------------------- |
+| AWS 1k smoke (`uds-48511912651-1`)                     | A10G (`ml.g5.xlarge`), BF16 |   1,000 | 1.996 / 1.641    |  0.3378 |     0.2859 | 66 / 20 (before decoding fix)   |
+| AWS 2k benchmark (`uds-48723138629-1`)                 | A10G, BF16, batch 4           |   2,000 | 2.307 / 1.966    |  0.3691 |     0.3073 | 36 / 0                          |
+| Colab L4 notebook (`paulvision/flan-t5-cnn-dailymail`) | L4, BF16 + TF32               |   2,000 | 2.310 / 1.967    |  0.3698 |     0.3095 | 34 / 0                          |
 
 *Note:* On Colab (Transformers 4.57.6), the untrained base model scored ROUGE-1 `0.3799` / ROUGE-Lsum `0.3184`, slightly above the 2k fine-tuned model on lexical overlap, while the fine-tuned model was more accurate on curated facts (amounts, dates, vote counts). ROUGE alone does not measure factuality.
 
