@@ -42,14 +42,14 @@ test -f .env || cp .env.example .env
 
 `.env` is loaded from the **current working directory** at startup. Always run commands from the repository root. Supported entries (all optional except `HF_TOKEN` if you hit Hugging Face rate limits):
 
-| Variable | Purpose |
-|---|---|
-| `HF_TOKEN` | Hugging Face access token (avoids anonymous download rate limits). |
-| `MODEL_PATH` | Model directory or Hub ID served by the API (default: `artifacts/models/latest`). |
-| `SUMMARIZER_API_URL` | URL the Streamlit UI calls (default: `http://127.0.0.1:8000`). |
-| `WANDB_API_KEY` / `WANDB_PROJECT` | Enables online Weights & Biases tracking. |
-| `WANDB_MODE` | Set to `offline` to record W&B locally without a key, or `disabled` to turn W&B off. |
-| `LOGFIRE_TOKEN` | Optional Logfire observability write token (see [07-observability.md](07-observability.md)). |
+| Variable                              | Purpose                                                                                     |
+| ------------------------------------- | ------------------------------------------------------------------------------------------- |
+| `HF_TOKEN`                          | Hugging Face access token (avoids anonymous download rate limits).                          |
+| `MODEL_PATH`                        | Model directory or Hub ID served by the API (default: `artifacts/models/latest`).         |
+| `SUMMARIZER_API_URL`                | URL the Streamlit UI calls (default: `http://127.0.0.1:8000`).                            |
+| `WANDB_API_KEY` / `WANDB_PROJECT` | Enables online Weights & Biases tracking.                                                   |
+| `WANDB_MODE`                        | Set to `offline` to record W&B locally without a key, or `disabled` to turn W&B off.    |
+| `LOGFIRE_TOKEN`                     | Optional Logfire observability write token (see [07-observability.md](07-observability.md)). |
 
 > **Security:** Never commit `.env` or paste token values into source files, notebooks, or chat. Verify the lockfile anytime with `uv lock --check`.
 
