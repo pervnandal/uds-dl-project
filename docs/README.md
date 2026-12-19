@@ -25,6 +25,7 @@ flowchart TD
 | 06 | **[06-experiments.md](06-experiments.md)** | Anyone rerunning experiments | Reproducibility, Weights & Biases tracking, and DVC pipeline usage. |
 | 07 | **[07-observability.md](07-observability.md)** | Operators / reviewers | Optional Logfire tracing, metrics, and telemetry privacy boundaries. |
 | 08 | **[08-TROUBLESHOOTING.md](08-TROUBLESHOOTING.md)** | Anyone hitting an error | Fixes for FP16 NaN loss, CUDA OOM, `.env` loading, SageMaker region/ARN issues, and Colab MCP scope/stream quirks. |
+| 09 | **[09-usecase.md](09-usecase.md)** | Students & stakeholders asking "who pays for this?" | Real business use cases (media monitoring, news aggregation, financial intelligence, editorial assistance, LLM cost compression), business models, and honest production limitations. |
 
 ## Quick Commands
 

@@ -11,7 +11,8 @@ Canonical guides live in `docs/`, numbered in reading order: `docs/README.md` (i
 `docs/01-PROJECT.md` (architecture & design decisions), `docs/02-LOCAL_SETUP.md`
 (local `uv`/Streamlit/Docker), `docs/03-GOOGLE_COLAB.md` (Colab notebook + hosted
 Colab MCP setup), `docs/04-AWS.md` (from-scratch AWS/SageMaker setup & cleanup),
-and `docs/08-TROUBLESHOOTING.md`.
+`docs/09-usecase.md` (business use cases, business models, and limitations), and
+`docs/08-TROUBLESHOOTING.md`.
 
 ## Verified Google Colab L4 run (2026-12-12)
 
@@ -120,7 +121,7 @@ GPU training/evaluation remained unresolved when this note was written.
 `deployment/aws` is published. GitHub requires manual dispatch workflows on the
 default branch, so AWS workflows on this deployment-only branch support explicit
 commit-message markers `[aws:publish]`, `[aws:data]`, `[aws:train]`, and
-`[aws:evaluate]`; see `deployment.md` for the required variables and costs.
+`[aws:evaluate]`; see `docs/04-AWS.md` for the required variables and costs.
 Never trigger `[aws:train]` without the requested dataset/budget/secret decisions.
 The repository is public. Do not commit `.env` or put secrets in workflow inputs,
 job environment fields, logs, image layers, or handoff notes. The SageMaker job
@@ -141,13 +142,13 @@ a synthetic article. The project still requires AWS setup and cloud deployment w
 
 ## Deployment branch update (2026-12-09)
 
-`deployment/aws` was created locally from `main` at `57d8da4`. It adds a proposed
-`deployment.md`, `.github/workflows/ci.yml`, a separate SageMaker inference adapter
+`deployment/aws` was created locally from `main` at `57d8da4`. It adds
+`.github/workflows/ci.yml`, a separate SageMaker inference adapter
 (`src/summarizer/inference/sagemaker_api.py`), `docker/Dockerfile.sagemaker-inference`,
 and a synthetic-model container test. Run `uv run --extra dev pytest -q`. The adapter
 exposes `/ping` and `/invocations` on port 8080, loads `/opt/ml/model` by default, and
-the entrypoint accepts SageMaker's `serve` argument. `deployment.md` has the Docker
-test command. Python HTTP/entrypoint tests and a synthetic-model Docker container
+the entrypoint accepts SageMaker's `serve` argument. The Docker test command is in
+`docs/02-LOCAL_SETUP.md`. Python HTTP/entrypoint tests and a synthetic-model Docker container
 test passed after starting Docker Desktop. The locally built ARM64 SageMaker image
 was approximately 6.3 GB; the target AWS architecture and training image remain
 untested. CI has not run on GitHub. No AWS resources, publishing, training job,

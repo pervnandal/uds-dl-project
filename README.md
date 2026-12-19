@@ -170,6 +170,7 @@ Upload [`notebooks/colab_summarizer_training.ipynb`](notebooks/colab_summarizer_
 | 🧪 [06 · Experiments & DVC](docs/06-experiments.md) | W&B tracking and DVC pipeline usage |
 | 🔭 [07 · Observability](docs/07-observability.md) | Optional Logfire tracing and privacy boundaries |
 | 🛠️ [08 · Troubleshooting](docs/08-TROUBLESHOOTING.md) | Solutions for common GPU, secrets, and cloud issues |
+| 💼 [09 · Business Use Cases](docs/09-usecase.md) | Who pays for summarization: markets, business models, and production limitations |
 
 ---
 
