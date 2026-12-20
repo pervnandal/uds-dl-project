@@ -20,7 +20,7 @@ flowchart TD
 | 01 | **[01-PROJECT.md](01-PROJECT.md)** | Everyone / reviewers | Project goals, end-to-end architecture, source map, key design decisions, verified results, and limitations. |
 | 02 | **[02-LOCAL_SETUP.md](02-LOCAL_SETUP.md)** | Local developers & students | Step-by-step `uv` setup, data ingestion, fine-tuning, evaluation, FastAPI, Streamlit UI, pytest, and Docker. |
 | 03 | **[03-GOOGLE_COLAB.md](03-GOOGLE_COLAB.md)** | Colab users & agent testers | Running the 24-cell Colab notebook on T4/L4/A100, HF Hub publishing, and setting up the hosted Colab MCP server. |
-| 04 | **[04-AWS.md](04-AWS.md)** | Cloud / MLOps engineers | From-scratch AWS setup: IAM user, CLI, CloudFormation (OIDC + ECR + SageMaker), Secrets Manager, GitHub Actions, costs, and cleanup. |
+| 04 | **[04-AWS.md](04-AWS.md)** | Cloud / MLOps engineers & students | Student edition: from-scratch AWS setup (IAM user, CLI, OIDC subject discovery, CloudFormation, Secrets Manager, GitHub Actions) with a verification step after every command, plus costs and cleanup. |
 | 05 | **[05-evaluation.md](05-evaluation.md)** | Everyone measuring quality | Held-out ROUGE evaluation, quality heuristics, NLI factuality scoring, and the curated 4-case review suite. |
 | 06 | **[06-experiments.md](06-experiments.md)** | Anyone rerunning experiments | Reproducibility, Weights & Biases tracking, and DVC pipeline usage. |
 | 07 | **[07-observability.md](07-observability.md)** | Operators / reviewers | Optional Logfire tracing, metrics, and telemetry privacy boundaries. |
